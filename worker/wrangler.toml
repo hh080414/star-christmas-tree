@@ -1,0 +1,13 @@
+name = "star-christmas"
+main = "worker.js"
+compatibility_date = "2025-12-01"
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "star-christmas-letters"
+database_id = "41d0f085-9e44-437d-bb43-c0a461224025"
+
+[vars]
+RATE_LIMIT = "12"
+ALLOWED_ORIGIN = "*"

@@ -1,0 +1,10 @@
+{
+  "name": "star-christmas-tree",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "纯代码绘制的星愿圣诞树：拖星成树、写信化星、共享星河",
+  "scripts": {
+    "start": "python3 -m http.server 8000"
+  }
+}
