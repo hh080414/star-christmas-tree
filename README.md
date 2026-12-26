@@ -12,9 +12,11 @@
 
 - 电脑版（仓库根目录，完整多文件）：<https://hh080414.github.io/star-christmas-tree/>
 - 手机版（`phone-site/`，内嵌字体和音乐）：<https://hh080414.github.io/star-christmas-tree/phone-site/>
-- 共享接口（Cloudflare Worker + D1）：<https://star-christmas.xingyuan-stars.workers.dev>
+- 共享接口（Cloudflare Pages Functions + D1）：<https://star-christmas-api.pages.dev>
 
-仓库根目录是电脑版，手机版在 `phone-site/` 子目录。两边的 `config.js` 已经填好同一个 Worker 地址，写下的信保存在同一个 D1 数据库里。
+仓库根目录是电脑版，手机版在 `phone-site/` 子目录。两边的 `config.js` 已经填好同一个共享接口地址，写下的信保存在同一个 D1 数据库里。
+
+> 线上共享接口放在 `pages.dev` 上，因为部分网络会屏蔽 `workers.dev`；`worker/` 里的 Worker 版本仍然保留作备用。
 
 ## 手机直接打开（不用电脑、不用服务器）
 
@@ -60,7 +62,7 @@ phone-site/
 ```text
 star-christmas-tree/
 ├─ index.html             页面与界面结构
-├─ config.js              ★ 共享星河地址（已填当前 Worker；留空可切本地演示）
+├─ config.js              ★ 共享星河地址（已填当前接口；留空可切本地演示）
 ├─ standalone.html        单文件版（可直接双击打开）
 ├─ phone-site/            手机版小站点（单文件 index.html + config.js + .nojekyll）
 ├─ silent-night-star.mp3  《平安夜》八音盒编曲（代码合成）
@@ -73,8 +75,12 @@ star-christmas-tree/
 │  ├─ sfx.js              拉星/成树/落信的音效合成
 │  └─ api.js              数据层：本地演示 / 共享后端
 ├─ vendor/                Three.js 与后期处理模块（MIT）
+├─ pages-api/             ★ 线上共享接口（Cloudflare Pages Functions）
+│  ├─ functions/api/[[path]].js  接口代码（由 worker/worker.js 生成）
+│  ├─ wrangler.toml       Pages 项目配置与 D1 绑定
+│  └─ public/             接口状态页
 ├─ worker/
-│  ├─ worker.js           ★ Cloudflare Worker 后端
+│  ├─ worker.js           Cloudflare Worker 备用后端
 │  ├─ wrangler.toml       可选的命令行部署配置
 │  └─ schema.sql          可选的建表 SQL（Worker 会自动建表）
 ├─ assets/                运行截图、开源手写字体与许可证
