@@ -1,4 +1,5 @@
 星愿圣诞树 · 手机版（单文件网页 + 小配置）
+免 VPN 在线地址：https://star-christmas-api.pages.dev/phone-site/
 在线地址：https://hh080414.github.io/star-christmas-tree/phone-site/
 电脑版地址：https://hh080414.github.io/star-christmas-tree/
 

@@ -10,11 +10,19 @@
 
 ## 已经上线
 
-- 电脑版（仓库根目录，完整多文件）：<https://hh080414.github.io/star-christmas-tree/>
-- 手机版（`phone-site/`，内嵌字体和音乐）：<https://hh080414.github.io/star-christmas-tree/phone-site/>
-- 共享接口（Cloudflare Pages Functions + D1）：<https://star-christmas-api.pages.dev>
+**免 VPN 推荐入口（Cloudflare Pages 镜像）**：
 
-仓库根目录是电脑版，手机版在 `phone-site/` 子目录。两边的 `config.js` 已经填好同一个共享接口地址，写下的信保存在同一个 D1 数据库里。
+- 手机版：<https://star-christmas-api.pages.dev/phone-site/>
+- 电脑版：<https://star-christmas-api.pages.dev/>
+
+**GitHub Pages 原入口（部分网络可能需要 VPN）**：
+
+- 电脑版：<https://hh080414.github.io/star-christmas-tree/>
+- 手机版：<https://hh080414.github.io/star-christmas-tree/phone-site/>
+
+**共享接口（Cloudflare Pages Functions + D1）**：<https://star-christmas-api.pages.dev>
+
+仓库根目录是电脑版，手机版在 `phone-site/` 子目录；`pages-api/public/` 是 Cloudflare Pages 上的免 VPN 镜像。两边的 `config.js` 已经填好同一个共享接口地址，写下的信保存在同一个 D1 数据库里。
 
 > 线上共享接口放在 `pages.dev` 上，因为部分网络会屏蔽 `workers.dev`；`worker/` 里的 Worker 版本仍然保留作备用。
 
